@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Happy Birthday [Friend’s Name] 🎉🎂🎁</title>
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Montserrat:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="background-slider">
+    <img src="Pics/bd1.jpg" class="bg-slide active" alt="Background 1">
+    <img src="Pics/bd2.jpg" class="bg-slide" alt="Background 2">
+    <img src="Pics/bd3.jpg" class="bg-slide" alt="Background 3">
+    <img src="Pics/bd4.jpg" class="bg-slide" alt="Background 4">
+  </div>
+  <!-- Balloons & Confetti Canvas -->
+  <canvas id="confetti"></canvas>
+
+  <!-- Main Content -->
+  <div class="container">
+    <div id="heart-sprinkle"></div>
+    <h1 class="headline">Happy Birthday <span id="friend-name">Punam</span> ❤️🎉🎂🎁</h1>
+    <button class="heart-btn" id="heartBtn">
+      <span class="heart-shape"></span>
+    </button>
+    <button class="gift-btn" id="giftBtn" aria-label="Open Gift">
+      <span class="gift-box">
+        <span class="gift-lid"></span>
+        <span class="gift-base"></span>
+        <span class="gift-ribbon"></span>
+      </span>
+    </button>
+    <div id="congrats-sprinkle"></div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,237 @@
+body, html {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+.container {
+  min-height: 100vh;
+  width: 100vw;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 1;
+  position: relative;
+  text-align: center;
+}
+
+.background-slider {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -2;
+  overflow: hidden;
+}
+.bg-slide {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100vw;
+  height: 100vh;
+  object-fit: cover;
+  opacity: 0;
+  transform: translateX(100vw);
+  transition: opacity 1s, transform 1s;
+  z-index: 0;
+}
+.bg-slide.active {
+  opacity: 1;
+  transform: translateX(0);
+  z-index: 1;
+}
+.bg-slide.prev {
+  opacity: 0;
+  transform: translateX(-100vw);
+  z-index: 0;
+}
+
+.heart-btn {
+  background: none;
+  border: none;
+  outline: none;
+  cursor: pointer;
+  margin-top: 32px;
+  position: relative;
+  width: 70px;
+  height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s;
+}
+.heart-btn:active {
+  transform: scale(1.1);
+}
+.heart-shape {
+  width: 60px;
+  height: 60px;
+  display: block;
+  position: relative;
+}
+.heart-shape::before,
+.heart-shape::after {
+  content: "";
+  position: absolute;
+  left: 28px;
+  top: 0;
+  width: 28px;
+  height: 44px;
+  background: #e63946;
+  border-radius: 28px 28px 0 0;
+  transform: rotate(-45deg);
+  box-shadow: 0 2px 8px rgba(230,57,70,0.2);
+}
+.heart-shape::after {
+  left: 0;
+  transform: rotate(45deg);
+}
+.heart-shape {
+  animation: heartbeat 1s infinite;
+}
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1);}
+  10%, 30% { transform: scale(1.1);}
+  20%, 40% { transform: scale(0.95);}
+  50% { transform: scale(1);}
+}
+
+.headline {
+  font-family: 'Pacifico', cursive;
+  font-size: 2.2rem;
+  color: #ffb703; /* Bright yellow-orange */
+  text-shadow: 2px 2px 8px #023047, 0 0 10px #fff3, 0 0 2px #fb8500;
+  margin-bottom: 16px;
+  letter-spacing: 1px;
+}
+
+#heart-sprinkle {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 220px;
+  height: 120px;
+  pointer-events: none;
+  z-index: 2;
+}
+.sprinkle-heart {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  pointer-events: none;
+  opacity: 0.85;
+  animation: floatHeart 2.5s linear forwards;
+}
+.sprinkle-heart svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+@keyframes floatHeart {
+  0% {
+    opacity: 0.85;
+    transform: translateY(0) scale(1) rotate(0deg);
+  }
+  80% {
+    opacity: 1;
+    transform: translateY(-80px) scale(1.2) rotate(20deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-120px) scale(0.8) rotate(-20deg);
+  }
+}
+
+.gift-btn {
+  background: none;
+  border: none;
+  outline: none;
+  cursor: pointer;
+  margin-top: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  width: 70px;
+  height: 70px;
+  z-index: 2;
+  transition: transform 0.2s;
+}
+.gift-btn:active {
+  transform: scale(1.08);
+}
+.gift-box {
+  position: relative;
+  width: 54px;
+  height: 54px;
+  display: block;
+}
+.gift-lid {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 54px;
+  height: 18px;
+  background: #ffb703;
+  border-radius: 6px 6px 2px 2px;
+  z-index: 2;
+  transition: transform 0.5s cubic-bezier(.68,-0.55,.27,1.55);
+}
+.gift-btn.open .gift-lid {
+  transform: translateY(-30px) rotate(-15deg);
+}
+.gift-base {
+  position: absolute;
+  top: 14px;
+  left: 0;
+  width: 54px;
+  height: 36px;
+  background: #e63946;
+  border-radius: 0 0 8px 8px;
+  z-index: 1;
+  box-shadow: 0 4px 12px #0002;
+}
+.gift-ribbon {
+  position: absolute;
+  top: 0;
+  left: 24px;
+  width: 6px;
+  height: 50px;
+  background: #fff;
+  border-radius: 3px;
+  z-index: 3;
+}
+#congrats-sprinkle {
+  position: absolute;
+  left: 50%;
+  top: 90%;
+  transform: translate(-50%, -50%);
+  width: 180px;
+  height: 120px;
+  pointer-events: none;
+  z-index: 10;
+}
+.sprinkle-congrats {
+  position: absolute;
+  font-size: 1.1rem;
+  font-weight: bold;
+  color: #fb8500;
+  opacity: 0.9;
+  animation: congratsPop 1.6s ease-out forwards;
+  /* user-select: none; */
+}
+@keyframes congratsPop {
+  0% {
+    opacity: 0.9;
+    transform: translateY(0) scale(1) rotate(0deg);
+  }
+  60% {
+    opacity: 1;
+    transform: translateY(-350px) scale(1.2) rotate(10deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-95vh) scale(0.8) rotate(-10deg);
+  }
+}
